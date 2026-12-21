@@ -1,23 +1,48 @@
 {
   "expo": {
-    "name": "HYPE",
-    "slug": "HYPE",
+    "name": "Hype",
+    "slug": "hype-social",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.hype.socialapp",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Hype needs access to your photo library to share photos and update your profile picture.",
+        "NSCameraUsageDescription": "Hype needs access to your camera to take photos for your posts and profile."
+      }
     },
     "android": {
+      "package": "com.hype.socialapp",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#F7F3EC",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES"
+      ]
     },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Hype accesses your photos so you can share posts and update your avatar.",
+          "cameraPermission": "Hype accesses your camera so you can take photos to post.",
+          "microphonePermission": false,
+          "colors": {
+            "cropToolbarColor": "#144B36"
+          }
+        }
+      ],
+      "expo-image",
+      "expo-font"
+    ],
     "web": {
       "favicon": "./assets/favicon.png"
     }
